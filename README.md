@@ -28,3 +28,9 @@ Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certifi
 `npm test` vérifie la taille des paliers, l'unicité des énoncés, les réponses, l'alternance entre sessions et la fraîcheur de `bundle.js`. Ce fichier regroupe les modules pour que `file://` fonctionne sans serveur ; après une modification de la banque ou de l'interface, lance `npm run build`. La CI construit aussi le conteneur et vérifie que les fichiers nécessaires sont servis.
 
 — **CLUTCH0x**
+
+## Documentation and contributing
+
+- [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+- [CI runs](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/actions)
