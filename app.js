@@ -1,5 +1,6 @@
 import { tiers } from "./questions.js";
 import { buildSession, TOTAL } from "./session.js";
+import { ScoreTracker } from "./score.js";
 
 const $ = (id) => document.getElementById(id);
 const COLORS = ["#70b9ae", "#78a8c9", "#b4a367", "#dc8c61", "#e4686d"];
@@ -13,6 +14,7 @@ try {
 let session = buildSession(attempt);
 let position = 0;
 let solved = false;
+const score = new ScoreTracker(TOTAL);
 
 function saveNextAttempt() {
   try { localStorage.setItem(STORAGE_KEY, String(attempt + 1)); } catch { /* Optional. */ }
@@ -38,6 +40,8 @@ function renderLegend(active) {
 function render() {
   const item = session[position];
   solved = false;
+  $("question-wrap").hidden = false;
+  $("summary").hidden = true;
   document.body.dataset.tier = String(item.tierIndex);
   renderLegend(item.tierIndex);
   $("stage-label").textContent = `PALIER ${String(item.tierIndex + 1).padStart(2, "0")} / 05`;
@@ -65,7 +69,7 @@ function render() {
   });
   $("check").hidden = false;
   $("next").hidden = true;
-  $("next").innerHTML = position === TOTAL - 1 ? "Recommencer <span aria-hidden='true'>↻</span>" : "Défi suivant <span aria-hidden='true'>→</span>";
+  $("next").innerHTML = position === TOTAL - 1 ? "Voir mon score <span aria-hidden='true'>→</span>" : "Défi suivant <span aria-hidden='true'>→</span>";
   $("feedback").hidden = true;
   $("feedback").className = "feedback";
   $("question-wrap").style.animation = "none";
@@ -84,6 +88,7 @@ $("answer-form").addEventListener("submit", (event) => {
   feedback.replaceChildren();
   const heading = document.createElement("strong");
   if (item.options[choice].correct) {
+    score.answer(true);
     solved = true;
     heading.textContent = "Bonne réponse";
     feedback.append(heading, item.explanation);
@@ -95,6 +100,7 @@ $("answer-form").addEventListener("submit", (event) => {
     $("progress-fill").style.width = `${(position + 1) / TOTAL * 100}%`;
     $("next").focus();
   } else {
+    score.answer(false);
     heading.textContent = "Pas encore";
     feedback.classList.add("error");
     feedback.append(heading, "Observe les indices et essaie une autre réponse.");
@@ -106,13 +112,25 @@ $("answer-form").addEventListener("submit", (event) => {
 $("next").addEventListener("click", () => {
   if (!solved) return;
   if (position === TOTAL - 1) {
-    attempt += 1;
-    session = buildSession(attempt);
-    saveNextAttempt();
-    position = 0;
+    $("question-wrap").hidden = true;
+    $("summary").hidden = false;
+    $("stage-label").textContent = "PARCOURS TERMINÉ";
+    $("stage-heading").textContent = "Résultat";
+    $("final-score").textContent = String(score.correctFirstTry);
+    $("summary-heading").focus({ preventScroll: true });
   } else {
     position += 1;
+    render();
+    $("question").focus({ preventScroll: true });
   }
+});
+
+$("restart").addEventListener("click", () => {
+  attempt += 1;
+  session = buildSession(attempt);
+  saveNextAttempt();
+  position = 0;
+  score.reset();
   render();
   $("question").focus({ preventScroll: true });
 });
