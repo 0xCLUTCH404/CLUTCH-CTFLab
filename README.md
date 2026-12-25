@@ -10,7 +10,7 @@ Le parcours commence par les bases, puis aborde l'analyse d'applications, les in
 
 ## Démarrer
 
-Sers le dossier avec `python -m http.server 8000`, puis ouvre `http://localhost:8000`. Les modules JavaScript exigent un serveur local ; ouvrir directement `index.html` en `file://` peut être bloqué par le navigateur. Le serveur Docker fonctionne aussi :
+Ouvre directement `index.html` depuis le dossier cloné ou téléchargé en entier. Tu peux aussi servir le dossier avec `python -m http.server 8000`, puis ouvrir `http://localhost:8000`. Le serveur Docker fonctionne également :
 
 ```sh
 docker build -t clutch-ctflab .
@@ -25,6 +25,6 @@ Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certifi
 
 ## Vérification
 
-`npm test` vérifie la taille des paliers, l'unicité des énoncés, les réponses et l'alternance entre sessions. La CI construit aussi le conteneur et vérifie que tous les fichiers de l'interface sont servis.
+`npm test` vérifie la taille des paliers, l'unicité des énoncés, les réponses, l'alternance entre sessions et la fraîcheur de `bundle.js`. Ce fichier regroupe les modules pour que `file://` fonctionne sans serveur ; après une modification de la banque ou de l'interface, lance `npm run build`. La CI construit aussi le conteneur et vérifie que les fichiers nécessaires sont servis.
 
 — **CLUTCH0x**
