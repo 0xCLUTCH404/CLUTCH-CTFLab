@@ -6,7 +6,7 @@ Work through 60 questions in five tiers: 5 foundations, 5 exploration, 10 analys
 
 ### 🇫🇷 French · Soixante étapes à ton rythme
 
-Le parcours commence par les bases, puis aborde l'analyse d'applications, les incidents et les choix de conception en sécurité. Une erreur permet de réessayer ; la réponse correcte débloque la suite avec une explication. Les questions restent dans leur palier, même quand leur ordre change.
+Le parcours commence par les bases, puis aborde l'analyse d'applications, les incidents et les choix de conception en sécurité. Une erreur permet de réessayer ; la réponse correcte débloque la suite avec une explication. Les questions restent dans leur palier, même quand leur ordre change. À la fin, un écran affiche le nombre de bonnes réponses obtenues du premier coup sur 60.
 
 ## Démarrer
 
