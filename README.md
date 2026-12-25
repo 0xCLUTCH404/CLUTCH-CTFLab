@@ -1,13 +1,30 @@
-# CLUTCH-CTFLab
+# CLUTCH CTF Lab
 
-### 🇬🇧 English · Four small browser challenges
+### 🇬🇧 English · A progressive security quiz
 
-Open `index.html`. Try an answer, read the feedback and move to the next challenge once you get it right. The exercises cover common encodings and basic HTTP concepts.
+Work through 60 questions in five tiers: 5 foundations, 5 exploration, 10 analysis, 20 investigation and 20 expertise. Choose an answer, read the explanation, then continue. Each tier changes the accent color. The quiz runs locally in the browser without an account or network API.
 
-### 🇫🇷 French · À toi de jouer
+### 🇫🇷 French · Soixante étapes à ton rythme
 
-1. Ouvre `index.html` dans ton navigateur, ou sers-le avec Docker.
-2. Observe la donnée ou l’indice présenté et propose une réponse.
-3. Passe au défi suivant une fois la réponse validée. Il y en a quatre.
+Le parcours commence par les bases, puis aborde l'analyse d'applications, les incidents et les choix de conception en sécurité. Une erreur permet de réessayer ; la réponse correcte débloque la suite avec une explication. Les questions restent dans leur palier, même quand leur ordre change.
+
+## Démarrer
+
+Sers le dossier avec `python -m http.server 8000`, puis ouvre `http://localhost:8000`. Les modules JavaScript exigent un serveur local ; ouvrir directement `index.html` en `file://` peut être bloqué par le navigateur. Le serveur Docker fonctionne aussi :
+
+```sh
+docker build -t clutch-ctflab .
+docker run --rm -p 8000:80 clutch-ctflab
+```
+
+## Questions et reprises
+
+Le projet contient 120 énoncés : deux variantes pour chacune des 60 étapes. Chaque nouvelle session alterne les variantes et mélange les étapes à l'intérieur de chaque palier, ainsi que l'ordre des réponses. Le navigateur mémorise uniquement le numéro de session pour éviter les mêmes énoncés lors de deux sessions consécutives. Une réserve finie ne peut pas garantir des questions inédites indéfiniment : les variantes réapparaissent après deux sessions. Si le stockage local est bloqué ou effacé, cette alternance n'est plus garantie.
+
+Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certification de niveau Master 2. Les scénarios avancés appellent une réflexion sur la conception et la réponse aux incidents, mais ne remplacent pas des exercices pratiques évalués.
+
+## Vérification
+
+`npm test` vérifie la taille des paliers, l'unicité des énoncés, les réponses et l'alternance entre sessions. La CI construit aussi le conteneur et vérifie que tous les fichiers de l'interface sont servis.
 
 — **CLUTCH0x**
