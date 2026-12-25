@@ -255,9 +255,11 @@ $("answer-form").addEventListener("submit", (event) => {
   const choice = Number(checked.value);
   const item = session[position];
   const feedback = $("feedback");
+  const isCorrect = item.options[choice].correct;
   feedback.replaceChildren();
+  feedback.classList.toggle("error", !isCorrect);
   const heading = document.createElement("strong");
-  if (item.options[choice].correct) {
+  if (isCorrect) {
     score.answer(true);
     solved = true;
     heading.textContent = "Bonne réponse";
@@ -272,7 +274,6 @@ $("answer-form").addEventListener("submit", (event) => {
   } else {
     score.answer(false);
     heading.textContent = "Pas encore";
-    feedback.classList.add("error");
     feedback.append(heading, "Observe les indices et essaie une autre réponse.");
     $("options").children[choice].classList.add("wrong");
   }
