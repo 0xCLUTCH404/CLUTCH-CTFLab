@@ -1,10 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CLUTCH CTF Lab</title><style>body{background:#141414;color:#eee;font:18px system-ui;max-width:680px;margin:4rem auto;padding:1rem}button,input{font:inherit;padding:.6rem;margin:.4rem}button{background:#a51e32;color:white;border:0}output{display:block;margin:1rem}input{max-width:90%}</style></head>
-<body><h1>CLUTCH CTF Lab</h1><p id="progress"></p><h2 id="challenge"></h2><p id="question"></p><form id="form"><label for="answer">Answer</label><input id="answer" required autocomplete="off"><button>Check</button></form><output id="result" aria-live="polite"></output><button id="next" disabled>Next challenge</button><script>
-const challenges=[["Base64","Decode Q0xVVENI", "CLUTCH"],["Hexadecimal","Decode 48454c4c4f as ASCII","HELLO"],["Binary","Convert 101010 to decimal","42"],["HTTP","Which HTTP status code means Not Found?","404"]];
-let index=0,solved=false;
-const el=id=>document.getElementById(id);
-function render(){solved=false;el("progress").textContent=(index+1)+" / "+challenges.length;el("challenge").textContent=challenges[index][0];el("question").textContent=challenges[index][1];el("answer").value="";el("result").textContent="";el("next").disabled=true;el("next").textContent=index===challenges.length-1?"Restart":"Next challenge";}
-el("form").addEventListener("submit",e=>{e.preventDefault();if(solved)return;if(el("answer").value.trim().toUpperCase()===challenges[index][2]){solved=true;el("result").textContent="Correct";el("next").disabled=false;}else el("result").textContent="Try again";});
-el("next").onclick=()=>{index=(index+1)%challenges.length;render();el("answer").focus();};render();
-</script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101319">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101319'/%3E%3Ctext x='14' y='47' fill='%2370b9ae' font-size='42' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+  <title>CLUTCH CTF Lab · 60 défis</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CLUTCH CTF Lab, accueil"><span class="brand-mark">C<span>.</span></span><span>CTF LAB</span></a>
+      <span class="topbar-note">PARCOURS CYBERSÉCURITÉ <span class="topbar-line"></span> 01—60</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">APPRENDRE · OBSERVER · RAISONNER</p>
+        <h1 id="page-title">Soixante défis.<br><em>Un seul parcours.</em></h1>
+        <p class="intro-copy">Des bases du web aux choix de sécurité avancés. Chaque réponse donne une explication ; tu peux avancer à ton rythme.</p>
+        <div class="tier-legend" id="tier-legend" aria-label="Paliers de difficulté"></div>
+      </section>
+      <section class="lab" id="lab" aria-labelledby="stage-heading">
+        <div class="lab-top">
+          <div><p class="eyebrow muted" id="stage-label">PALIER 01 / 05</p><h2 id="stage-heading">Fondations</h2></div>
+          <div class="counter"><strong id="question-number">01</strong><span>/ 60</span></div>
+        </div>
+        <div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div>
+        <div class="question-wrap" id="question-wrap">
+          <div class="question-meta"><span class="index-label" id="level-label">DÉFI 01</span><span class="difficulty-label" id="difficulty-label">DÉBUTANT</span></div>
+          <h3 id="question" tabindex="-1"></h3>
+          <form id="answer-form">
+            <fieldset id="options" aria-label="Réponses possibles"></fieldset>
+            <div class="actions"><button class="primary" id="check" type="submit">Vérifier <span aria-hidden="true">↗</span></button><button class="secondary" id="next" type="button" hidden>Défi suivant <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+      </section>
+      <footer><span>CLUTCH0x</span><span>UN LAB LOCAL, SANS COMPTE NI SUIVI</span></footer>
+    </main>
+  </div>
+</body>
+</html>

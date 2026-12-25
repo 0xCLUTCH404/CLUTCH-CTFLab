@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate question bank and progression
+        run: node --test test/session.test.mjs
       - name: Build and verify the lab image
         run: |
           docker build --tag clutch-ctflab:test .
@@ -16,3 +18,7 @@ jobs:
           curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 \
             "http://$endpoint/" --output "$RUNNER_TEMP/ctflab.html"
           cmp index.html "$RUNNER_TEMP/ctflab.html"
+          for asset in app.js session.js questions.js style.css; do
+            curl --fail --silent --show-error "http://$endpoint/$asset" --output "$RUNNER_TEMP/$asset"
+            cmp "$asset" "$RUNNER_TEMP/$asset"
+          done
