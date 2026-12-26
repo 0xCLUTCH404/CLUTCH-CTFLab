@@ -207,6 +207,12 @@ function renderLegend(active) {
   });
 }
 
+function updateProgress(completed) {
+  $("progress").setAttribute("aria-valuenow", String(completed));
+  $("progress").setAttribute("aria-valuetext", `${completed} défis terminés sur ${TOTAL}`);
+  $("progress-fill").style.width = `${completed / TOTAL * 100}%`;
+}
+
 function render() {
   const item = session[position];
   solved = false;
@@ -220,8 +226,7 @@ function render() {
   $("level-label").textContent = `DÉFI ${String(position + 1).padStart(2, "0")}`;
   $("difficulty-label").textContent = LABELS[item.tierIndex];
   $("question").textContent = item.prompt;
-  $("progress").setAttribute("aria-valuenow", String(position));
-  $("progress-fill").style.width = `${position / TOTAL * 100}%`;
+  updateProgress(position);
   const options = $("options");
   options.replaceChildren();
   item.options.forEach((option, index) => {
@@ -268,8 +273,7 @@ $("answer-form").addEventListener("submit", (event) => {
     $("options").children[choice].classList.add("correct");
     $("check").hidden = true;
     $("next").hidden = false;
-    $("progress").setAttribute("aria-valuenow", String(position + 1));
-    $("progress-fill").style.width = `${(position + 1) / TOTAL * 100}%`;
+    updateProgress(position + 1);
     $("next").focus();
   } else {
     score.answer(false);
