@@ -43,3 +43,9 @@ test("consecutive sessions use different prompts at every level", () => {
   assert.ok(first.every((item) => !second.some((other) => other.prompt === item.prompt)));
   assert.deepEqual(first.map((item) => item.tierIndex), second.map((item) => item.tierIndex));
 });
+
+test("large safe attempt counts retain their variant parity", () => {
+  const prompts = attempt => buildSession(attempt, () => 0.5).map(item => item.prompt);
+  assert.deepEqual(prompts(Number.MAX_SAFE_INTEGER), prompts(1));
+  assert.deepEqual(prompts(Number.MAX_SAFE_INTEGER - 1), prompts(0));
+});

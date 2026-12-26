@@ -21,7 +21,7 @@ docker run --rm -p 8000:80 clutch-ctflab
 
 ## How the quiz works
 
-- **Question variants.** The bank contains 120 prompts, with two variants for each of the 60 challenges. Consecutive sessions select the other variant for each challenge. The quiz shuffles challenges within their difficulty tier and shuffles the four answer options independently. The browser stores the next session number locally so the alternation can continue across reloads. If storage is unavailable or cleared, that continuity is lost. After two sessions, variants repeat.
+- **Question variants.** The bank contains 120 prompts, with two variants for each of the 60 challenges. Consecutive sessions select the other variant for each challenge. The quiz shuffles challenges within their difficulty tier and shuffles the four answer options independently. The browser stores which variant set to use next so the alternation can continue across reloads. If storage is unavailable or cleared, that continuity is lost. After two sessions, variants repeat.
 - **Scoring.** A correct answer unlocks the next challenge. An incorrect answer lets you retry, and a correct retry still advances the quiz. The final score out of 60 counts only answers that were correct on the first attempt. This keeps the score tied to what you knew before getting feedback. Retries let you learn from that feedback and complete all 60 challenges. Restarting clears the score.
 - **Tests.** Run `npm test` to check the tier counts, one correct option and an explanation per question, variant alternation, first-try scoring, score reset, and whether the checked-in browser bundle is up to date. GitHub Actions also builds the Docker image and checks that it serves the quiz.
 
@@ -35,7 +35,7 @@ To verify this in Chrome, I deliberately answered the first challenge incorrectl
 
 ## Questions et reprises
 
-Le projet contient 120 énoncés : deux variantes pour chacune des 60 étapes. Chaque nouvelle session alterne les variantes et mélange les étapes à l'intérieur de chaque palier, ainsi que l'ordre des réponses. Le navigateur mémorise uniquement le numéro de session pour éviter les mêmes énoncés lors de deux sessions consécutives. Une réserve finie ne peut pas garantir des questions inédites indéfiniment : les variantes réapparaissent après deux sessions. Si le stockage local est bloqué ou effacé, cette alternance n'est plus garantie.
+Le projet contient 120 énoncés : deux variantes pour chacune des 60 étapes. Chaque nouvelle session alterne les variantes et mélange les étapes à l'intérieur de chaque palier, ainsi que l'ordre des réponses. Le navigateur mémorise uniquement la prochaine sélection de variantes pour éviter les mêmes énoncés lors de deux sessions consécutives. Une réserve finie ne peut pas garantir des questions inédites indéfiniment : les variantes réapparaissent après deux sessions. Si le stockage local est bloqué ou effacé, cette alternance n'est plus garantie.
 
 Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certification de niveau Master 2. Les scénarios avancés appellent une réflexion sur la conception et la réponse aux incidents, mais ne remplacent pas des exercices pratiques évalués.
 
