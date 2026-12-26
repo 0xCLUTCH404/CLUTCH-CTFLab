@@ -1,5 +1,7 @@
 # CLUTCH CTF Lab
 
+[![Jouer en ligne](https://img.shields.io/badge/Jouer%20en%20ligne-Patch-70B9AE?style=for-the-badge)](https://patch.gg/play/0xclutch404/clutch-ctflab)
+
 ### 🇬🇧 English · A progressive security quiz
 
 Work through 60 questions in five tiers: 5 foundations, 5 exploration, 10 analysis, 20 investigation and 20 expertise. Choose an answer, read the explanation, then continue. Each tier changes the accent color. The quiz runs locally in the browser without an account or network API.
