@@ -123,6 +123,7 @@ function buildSession(attempt, random = Math.random) {
   if (!Number.isSafeInteger(attempt) || attempt < 0) {
     throw new TypeError("attempt must be a nonnegative safe integer");
   }
+  const parity = attempt % 2;
   const session = [];
   tiers.forEach((tier, tierIndex) => {
     if (tier.questions.length !== tier.count) {
@@ -130,7 +131,7 @@ function buildSession(attempt, random = Math.random) {
     }
     const selected = tier.questions.map((variants, levelIndex) => {
       if (variants.length !== 2) throw new Error(`Missing variant in ${tier.name}`);
-      const variant = variants[(attempt + levelIndex) % 2];
+      const variant = variants[(parity + levelIndex) % 2];
       const [prompt, answers, correct, explanation] = variant;
       if (answers.length !== 4 || correct < 0 || correct > 3 || !explanation) {
         throw new Error(`Invalid answer in ${tier.name}`);
@@ -179,7 +180,7 @@ const STORAGE_KEY = "clutch-ctflab-attempt-v1";
 let attempt = 0;
 try {
   attempt = Number.parseInt(localStorage.getItem(STORAGE_KEY) ?? "0", 10);
-  if (!Number.isSafeInteger(attempt) || attempt < 0) attempt = 0;
+  attempt = Number.isSafeInteger(attempt) && attempt >= 0 ? attempt % 2 : 0;
 } catch { /* The lab still works when storage is disabled. */ }
 let session = buildSession(attempt);
 let position = 0;
@@ -187,7 +188,7 @@ let solved = false;
 const score = new ScoreTracker(TOTAL);
 
 function saveNextAttempt() {
-  try { localStorage.setItem(STORAGE_KEY, String(attempt + 1)); } catch { /* Optional. */ }
+  try { localStorage.setItem(STORAGE_KEY, String(1 - attempt)); } catch { /* Optional. */ }
 }
 
 saveNextAttempt();
@@ -302,7 +303,7 @@ $("next").addEventListener("click", () => {
 });
 
 $("restart").addEventListener("click", () => {
-  attempt += 1;
+  attempt = 1 - attempt;
   session = buildSession(attempt);
   saveNextAttempt();
   position = 0;

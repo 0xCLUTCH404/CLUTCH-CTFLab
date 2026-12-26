@@ -15,6 +15,7 @@ export function buildSession(attempt, random = Math.random) {
   if (!Number.isSafeInteger(attempt) || attempt < 0) {
     throw new TypeError("attempt must be a nonnegative safe integer");
   }
+  const parity = attempt % 2;
   const session = [];
   tiers.forEach((tier, tierIndex) => {
     if (tier.questions.length !== tier.count) {
@@ -22,7 +23,7 @@ export function buildSession(attempt, random = Math.random) {
     }
     const selected = tier.questions.map((variants, levelIndex) => {
       if (variants.length !== 2) throw new Error(`Missing variant in ${tier.name}`);
-      const variant = variants[(attempt + levelIndex) % 2];
+      const variant = variants[(parity + levelIndex) % 2];
       const [prompt, answers, correct, explanation] = variant;
       if (answers.length !== 4 || correct < 0 || correct > 3 || !explanation) {
         throw new Error(`Invalid answer in ${tier.name}`);

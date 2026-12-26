@@ -9,7 +9,7 @@ const STORAGE_KEY = "clutch-ctflab-attempt-v1";
 let attempt = 0;
 try {
   attempt = Number.parseInt(localStorage.getItem(STORAGE_KEY) ?? "0", 10);
-  if (!Number.isSafeInteger(attempt) || attempt < 0) attempt = 0;
+  attempt = Number.isSafeInteger(attempt) && attempt >= 0 ? attempt % 2 : 0;
 } catch { /* The lab still works when storage is disabled. */ }
 let session = buildSession(attempt);
 let position = 0;
@@ -17,7 +17,7 @@ let solved = false;
 const score = new ScoreTracker(TOTAL);
 
 function saveNextAttempt() {
-  try { localStorage.setItem(STORAGE_KEY, String(attempt + 1)); } catch { /* Optional. */ }
+  try { localStorage.setItem(STORAGE_KEY, String(1 - attempt)); } catch { /* Optional. */ }
 }
 
 saveNextAttempt();
@@ -132,7 +132,7 @@ $("next").addEventListener("click", () => {
 });
 
 $("restart").addEventListener("click", () => {
-  attempt += 1;
+  attempt = 1 - attempt;
   session = buildSession(attempt);
   saveNextAttempt();
   position = 0;
