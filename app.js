@@ -108,6 +108,7 @@ $("answer-form").addEventListener("submit", (event) => {
     $("options").children[choice].classList.add("wrong");
   }
   feedback.hidden = false;
+  if (!isCorrect) checked.focus();
 });
 
 $("next").addEventListener("click", () => {
