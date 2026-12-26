@@ -27,6 +27,12 @@ docker run --rm -p 8000:80 clutch-ctflab
 
 See [session.js](session.js), [score.js](score.js), and the [test suite](test).
 
+### Case study: completing all 60 challenges with a score of 59/60
+
+A player should be able to learn from a mistake and finish the quiz without earning a first-try point for a corrected answer. CTFLab tracks completed challenges separately from first-try points.
+
+To verify this in Chrome, I deliberately answered the first challenge incorrectly, corrected it on the next attempt, and answered the remaining 59 challenges correctly on the first try. The retry unlocked the next challenge, the progress indicator reached **60/60 completed**, and the final score was **59/60**. Restarting reset the progress to zero.
+
 ## Questions et reprises
 
 Le projet contient 120 énoncés : deux variantes pour chacune des 60 étapes. Chaque nouvelle session alterne les variantes et mélange les étapes à l'intérieur de chaque palier, ainsi que l'ordre des réponses. Le navigateur mémorise uniquement le numéro de session pour éviter les mêmes énoncés lors de deux sessions consécutives. Une réserve finie ne peut pas garantir des questions inédites indéfiniment : les variantes réapparaissent après deux sessions. Si le stockage local est bloqué ou effacé, cette alternance n'est plus garantie.
