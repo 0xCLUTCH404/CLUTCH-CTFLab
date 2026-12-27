@@ -56,3 +56,8 @@ Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certifi
 - [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - [CI runs](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/actions)
+
+
+## Windows Desktop Preview
+
+![CLUTCH-CTFLab Windows interface](docs/screenshots/CLUTCH-CTFLab.webp)
