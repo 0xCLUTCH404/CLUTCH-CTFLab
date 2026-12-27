@@ -61,3 +61,5 @@ Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certifi
 ## Windows Desktop Preview
 
 ![CLUTCH-CTFLab Windows interface](docs/screenshots/CLUTCH-CTFLab.webp)
+
+*Preview with CLUTCH logo added to the original screenshot; updated runtime capture pending.*
