@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101319">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101319'/%3E%3Ctext x='14' y='47' fill='%2370b9ae' font-size='42' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+  <title>CLUTCH CTF Lab · 60 défis</title>
+  <link rel="stylesheet" href="desktop-theme.css">
+  <script defer src="bundle.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="desktop.html" aria-label="CLUTCH CTF Lab, accueil"><span class="brand-mark">C<span>.</span></span><span>CTF LAB</span></a>
+      <span class="topbar-note">PARCOURS CYBERSÉCURITÉ <span class="topbar-line"></span> 01—60</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">APPRENDRE · OBSERVER · RAISONNER</p>
+        <h1 id="page-title">Soixante défis.<br><em>Un seul parcours.</em></h1>
+        <p class="intro-copy">Des bases du web aux choix de sécurité avancés. Chaque réponse donne une explication ; tu peux avancer à ton rythme.</p>
+        <div class="tier-legend" id="tier-legend" aria-label="Paliers de difficulté"></div>
+      </section>
+      <section class="lab" id="lab" aria-labelledby="stage-heading">
+        <div class="lab-top">
+          <div><p class="eyebrow muted" id="stage-label">PALIER 01 / 05</p><h2 id="stage-heading">Fondations</h2></div>
+          <div class="counter"><strong id="question-number">01</strong><span>/ 60</span></div>
+        </div>
+        <div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div>
+        <div class="question-wrap" id="question-wrap">
+          <div class="question-meta"><span class="index-label" id="level-label">DÉFI 01</span><span class="difficulty-label" id="difficulty-label">DÉBUTANT</span></div>
+          <h3 id="question" tabindex="-1"></h3>
+          <form id="answer-form">
+            <fieldset id="options" aria-label="Réponses possibles"></fieldset>
+            <div class="actions"><button class="primary" id="check" type="submit">Vérifier <span aria-hidden="true">↗</span></button><button class="secondary" id="next" type="button" hidden>Défi suivant <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="summary" id="summary" hidden>
+          <p class="eyebrow">PARCOURS TERMINÉ</p>
+          <h3 id="summary-heading" tabindex="-1">Ton résultat</h3>
+          <p class="summary-score"><strong id="final-score">0</strong><span> / 60</span></p>
+          <p class="summary-copy">Bonnes réponses du premier coup. Les défis réussis après un nouvel essai ne comptent pas dans ce score.</p>
+          <button class="primary summary-restart" id="restart" type="button">Recommencer <span aria-hidden="true">↻</span></button>
+        </div>
+      </section>
+      <footer><span>CLUTCH0x</span><span>UN LAB LOCAL, SANS COMPTE NI SUIVI</span></footer>
+    </main>
+  </div>
+</body>
+</html>
