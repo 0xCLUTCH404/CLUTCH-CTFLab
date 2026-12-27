@@ -22,14 +22,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      SOURCE_SHA: '30d0a103e47280bd779ee8e799b3a7d6bfe82d77'
-      BUILD_RUN: '52162769327'
-      CI_RUN: '52162769405'
+      SOURCE_SHA: '2cc46acf247b00f8c5528de70ff61bebf78327cf'
+      BUILD_RUN: '52184277594'
+      CI_RUN: '52184277566'
       BUILD_WORKFLOW: '.github/workflows/desktop-windows.yml'
       CI_WORKFLOW: '.github/workflows/ci.yml'
       ARTIFACT: 'CLUTCH-CTFLab-Windows'
       EXE: 'CLUTCH-CTFLab.exe'
-      TAG: desktop-preview-2026-12-27
+      TAG: desktop-preview-2026-12-27.2
     steps:
       - name: Confirm both source checks passed on main
         shell: bash
@@ -65,7 +65,7 @@ jobs:
             echo "Tag refers to a different commit; refusing release."
             exit 1
           fi
-          printf 'CLUTCH Windows desktop preview. Red/white/black interface and logo.\n\nSource commit: %s\nValidated CI run: https://github.com/%s/actions/runs/%s\nWindows build: https://github.com/%s/actions/runs/%s\n\nUnsigned executable; verify SHA256SUMS.txt before use. Manual Windows usability testing and independent security review are pending. Educational/authorized use only.\n' "$SOURCE_SHA" "$REPO" "$CI_RUN" "$REPO" "$BUILD_RUN" > release-notes.txt
+          printf 'CLUTCH Windows desktop preview. Red/white/black interface and logo. Updated WebView dependency; the packaged candidate passed the automated window startup and graceful shutdown check.\n\nSource commit: %s\nValidated CI run: https://github.com/%s/actions/runs/%s\nWindows build: https://github.com/%s/actions/runs/%s\n\nUnsigned executable; verify SHA256SUMS.txt before use. Manual Windows usability testing and independent security review are pending. Educational/authorized use only.\n' "$SOURCE_SHA" "$REPO" "$CI_RUN" "$REPO" "$BUILD_RUN" > release-notes.txt
           gh release create "$TAG" "preview-assets/$EXE" preview-assets/SHA256SUMS.txt \
             --repo "$REPO" --verify-tag --prerelease --latest=false \
-            --title "Windows Desktop Preview — 27 Dec 2026" --notes-file release-notes.txt
+            --title "Windows Desktop Preview — 27 Dec 2026 (shutdown fix)" --notes-file release-notes.txt
