@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+py -3 -m pip install pywebview==5.4 pyinstaller==6.14.2 || exit /b 1
+py -3 -m PyInstaller --clean --noconfirm --onefile --windowed --name "CLUTCH-CTFLab" --add-data "desktop.html;." --add-data "desktop-theme.css;." --add-data "bundle.js;." desktop.py || exit /b 1
+pause
