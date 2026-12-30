@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Studio development preview
+
+- Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
+- Added regression checks and an operator guide.
+
 ## Unreleased
 
 - Document the current architecture, contribution workflow, security boundaries and verification procedure.

@@ -1,3 +1,4 @@
+import { initInvestigationLab } from "./labs.js";
 import { tiers } from "./questions.js";
 import { buildSession, TOTAL } from "./session.js";
 import { ScoreTracker } from "./score.js";
@@ -142,3 +143,5 @@ $("restart").addEventListener("click", () => {
 });
 
 render();
+
+initInvestigationLab();

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const parts = [];
-for (const name of ["questions.js", "session.js", "score.js", "app.js"]) {
+for (const name of ["questions.js", "session.js", "score.js", "labs.js", "app.js"]) {
   let source = await readFile(new URL(name, import.meta.url), "utf8");
   source = source.replaceAll("\r\n", "\n");
   source = source.replace(/^import .* from .*;\n/gm, "");

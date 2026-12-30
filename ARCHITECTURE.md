@@ -15,3 +15,9 @@ Browser-local teaching quiz, not an exploitation platform or certification. Answ
 Check five tiers, 120 prompts, variant alternation, first-attempt scoring and bundle freshness. In a browser finish a session, check keyboard and mobile behavior; container job verifies static delivery.
 
 See [technical guide](docs/technical-guide.md) and [security policy](SECURITY.md).
+
+## Studio workspace (development preview)
+
+Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
+
+The JavaScript lab evaluator is separate from the existing quiz model. Browser and desktop build share the generated bundle.

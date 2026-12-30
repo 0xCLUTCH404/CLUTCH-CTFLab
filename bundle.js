@@ -172,6 +172,49 @@ class ScoreTracker {
   }
 }
 
+// labs.js
+// Original synthetic defensive labs, no network requests or real targets.
+const investigationCases = [
+  { id: "incident-auth", name: "Investigation SIEM", difficulty: "Intermédiaire", goal: "Sélectionne les événements qui justifient une enquête sur une série d'échecs d'authentification de la même source; distingue les tâches normales.", columns:["Heure UTC","Source","Événement"], records:[
+    ["E1","08:01:02","lab-gateway","Connexion de service planifiée réussie"], ["E2","08:02:11","lab-auth","Authentification échouée · compte atelier · poste A"], ["E3","08:02:42","lab-auth","Authentification échouée · compte atelier · poste A"], ["E4","08:03:07","lab-backup","Sauvegarde terminée"], ["E5","08:03:28","lab-auth","Authentification échouée · compte atelier · poste A"], ["E6","08:04:14","lab-auth","Authentification réussie · compte atelier · poste A"], ["E7","08:06:01","lab-monitor","Contrôle de disponibilité OK"]], correct:["E2","E3","E5","E6"], actions:["Classer sans suite","Examiner l'identité, l'origine et les journaux liés, puis confirmer le contexte","Désactiver tous les comptes du réseau"], priority:1, explanation:"La série d'échecs suivie d'un succès sur le même compte et le même poste mérite une validation. Le signal ne prouve pas une intrusion; confronte-le aux usages légitimes et aux autres sources." },
+  { id:"http-policy",name:"Revue HTTP",difficulty:"Intermédiaire",goal:"Sélectionne les observations qui méritent une revue de configuration pour les pages HTML authentifiées du service fictif.",columns:["Route fictive","Statut / type","Observation"],records:[
+    ["E1","/account","200 HTML","CSP absente sur la réponse"],["E2","/styles.css","200 CSS","Cache statique activé"],["E3","/account","200 HTML","Cookie session : SameSite=None, Secure absent"],["E4","/api/status","200 JSON","Content-Type: application/json"],["E5","/account","200 HTML","Pas de politique de framing observée"],["E6","/health","204","Aucun corps de réponse"]],correct:["E1","E3","E5"],actions:["Déclarer une compromission confirmée","Proposer une revue CSP, des attributs de cookie et de la politique de framing par le mainteneur","Tester des comptes tiers sans autorisation"],priority:1,explanation:"Ces observations indiquent des contrôles à examiner dans leur contexte. Elles ne constituent pas une preuve d'exploitabilité. Les ressources statiques et réponses sans corps ont des exigences différentes."},
+  { id:"forensics",name:"Analyse d'intégrité",difficulty:"Avancé",goal:"Sélectionne les fichiers dont l'état diffère du manifeste de référence. Les codes courts A1, B2 etc. représentent ici des empreintes fictives, pas des hachages valides.",columns:["Fichier","Référence","Observé"],records:[
+    ["E1","journal-01","A1","A1"],["E2","configuration","B2","F6"],["E3","archive","C3","Absent"],["E4","nouveau-rapport","Absent","D4"],["E5","image-disque","E5","E5"],["E6","journal-02","A2","A2"]],correct:["E2","E3","E4"],actions:["Supprimer les fichiers divergents","Préserver les originaux, vérifier la provenance du manifeste et documenter les écarts","Considérer toute modification comme malveillante"],priority:1,explanation:"Une différence d'empreinte, une absence ou une addition sont des faits d'intégrité. L'analyse de provenance et la chaîne de conservation déterminent ce qu'ils signifient."},
+  { id:"scope",name:"Périmètre d'audit",difficulty:"Avancé",goal:"Le périmètre fictif autorisé contient exactement audit.example et 192.0.2.0/28, jusqu'au 10 janvier. Aujourd'hui nous sommes le 8 janvier. Sélectionne les actifs inclus dans ces déclarations.",columns:["Actif","Type","Document de périmètre"],records:[
+    ["E1","audit.example","DNS","Nom exact enregistré"],["E2","api.audit.example","DNS","Sous-domaine non déclaré"],["E3","192.0.2.8","IPv4","CIDR 192.0.2.0/28"],["E4","192.0.2.20","IPv4","Hors du CIDR déclaré"],["E5","other.example","DNS","Aucune référence"],["E6","192.0.2.15","IPv4","Adresse dans le CIDR (appartenance mathématique uniquement)"]],correct:["E1","E3","E6"],actions:["Étendre le périmètre à tous les sous-domaines","Confirmer les opérations permises et la validité du document avant tout test; ne pas assimiler appartenance CIDR à un droit sur chaque hôte","Résoudre et tester automatiquement toutes les IP associées"],priority:1,explanation:"Un nom DNS exact n'inclut pas implicitement ses sous-domaines. L'appartenance réseau est mathématique; les activités permises, la durée et les exclusions doivent être confirmées."}
+];
+
+function evaluateInvestigation(id, selected, priority) {
+  const scenario=investigationCases.find(item=>item.id===id);
+  if (!scenario || !Array.isArray(selected) || !Number.isInteger(priority) || priority<0 || priority>=scenario.actions.length) throw new Error("Évaluation invalide");
+  const allowed=new Set(scenario.records.map(r=>r[0]));
+  if (new Set(selected).size!==selected.length || selected.some(x=>!allowed.has(x))) throw new Error("Sélection invalide");
+  const expected=new Set(scenario.correct); const chosen=new Set(selected);
+  const hits=selected.filter(x=>expected.has(x)); const falsePositives=selected.filter(x=>!expected.has(x)); const misses=scenario.correct.filter(x=>!chosen.has(x));
+  const evidenceScore=Math.max(0,Math.round(70*(hits.length-falsePositives.length)/expected.size));
+  const actionScore=priority===scenario.priority?30:0;
+  return {caseId:id, score:evidenceScore+actionScore, evidenceScore, actionScore, hits, falsePositives, misses, explanation:scenario.explanation};
+}
+
+function initInvestigationLab() {
+  const byId=id=>document.getElementById(id);
+  if (!byId("investigation-workspace")) return;
+  const selected=new Set(); const results=new Map(); let current=investigationCases[0];
+  const el=(tag,text,klass)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(klass)n.className=klass;return n;};
+  const caseList=byId("case-list"); const rows=byId("case-records");const filter=byId("case-filter");const action=byId("case-action");const status=byId("case-feedback");
+  function updateResults(){byId("case-completed").textContent=`${results.size} / ${investigationCases.length}`;const scores=[...results.values()];byId("case-score").textContent=scores.length?`${Math.round(scores.reduce((sum,r)=>sum+r.score,0)/scores.length)} %`:"—";byId("case-export").disabled=results.size===0;}
+  function renderRecords(){rows.replaceChildren();let visible=0;const term=filter.value.toLocaleLowerCase();for(const record of current.records){if(term && !record.join(" ").toLocaleLowerCase().includes(term))continue;visible++;const tr=el("tr");const cell=el("td");const checkbox=el("input");checkbox.type="checkbox";checkbox.checked=selected.has(record[0]);checkbox.setAttribute("aria-label",`Sélectionner ${record[0]}`);checkbox.addEventListener("change",()=>{if(checkbox.checked)selected.add(record[0]);else selected.delete(record[0]);byId("case-selection").textContent=`${selected.size} preuve(s) sélectionnée(s)`;});cell.append(checkbox);tr.append(cell,el("td",record[0]));for(const value of record.slice(1))tr.append(el("td",value));rows.append(tr);}byId("case-count").textContent=`${visible} / ${current.records.length} records`;}
+  function renderCase(id){current=investigationCases.find(x=>x.id===id);selected.clear();filter.value="";byId("case-title").textContent=current.name;byId("case-difficulty").textContent=current.difficulty;byId("case-goal").textContent=current.goal;status.hidden=true;byId("case-selection").textContent="0 preuve sélectionnée";const headers=byId("case-columns");headers.replaceChildren();for(const label of ["Choix","ID",...current.columns])headers.append(el("th",label));action.replaceChildren();const blank=el("option","Choisir une action de suivi");blank.value="";action.append(blank);current.actions.forEach((value,i)=>{const option=el("option",value);option.value=String(i);action.append(option);});for(const btn of caseList.querySelectorAll("button"))btn.setAttribute("aria-pressed",String(btn.dataset.caseId===id));renderRecords();}
+  for(const entry of investigationCases){const b=el("button",entry.name,"case-nav");b.type="button";b.dataset.caseId=entry.id;b.addEventListener("click",()=>renderCase(entry.id));caseList.append(b);}
+  filter.addEventListener("input",renderRecords);
+  byId("case-submit").addEventListener("click",()=>{if(action.value===""){status.textContent="Choisis une action de suivi.";status.hidden=false;return;}const r=evaluateInvestigation(current.id,[...selected],Number(action.value));if(!results.has(current.id))results.set(current.id,r);status.replaceChildren(el("strong",`Score : ${r.score}/100 — ${r.evidenceScore}/70 preuves, ${r.actionScore}/30 remédiation`),el("p",`Preuves correctes : ${r.hits.join(", ")||"aucune"} · Erreurs : ${r.falsePositives.join(", ")||"aucune"} · Manquantes : ${r.misses.join(", ")||"aucune"}`),el("p",r.explanation),el("p","Le tableau de progression conserve la première tentative de chaque cas pendant cette session."));status.hidden=false;updateResults();});
+  byId("case-reset").addEventListener("click",()=>renderCase(current.id));
+  byId("case-export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({schema:"clutch-lab/v1",synthetic:true,results:[...results.values()]},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=el("a");a.href=url;a.download="clutch-lab-results.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+  for(const [id,show] of [["show-quiz",false],["show-investigations",true]])byId(id).addEventListener("click",()=>{byId("investigation-workspace").hidden=!show;byId("quiz-workspace").hidden=show;byId("show-quiz").setAttribute("aria-pressed",String(!show));byId("show-investigations").setAttribute("aria-pressed",String(show));(show?byId("case-title"):byId("page-title")).focus();});
+  renderCase(current.id);updateResults();
+}
+
 // app.js
 const $ = (id) => document.getElementById(id);
 const COLORS = ["#70b9ae", "#78a8c9", "#b4a367", "#dc8c61", "#e4686d"];
@@ -313,4 +356,6 @@ $("restart").addEventListener("click", () => {
 });
 
 render();
+
+initInvestigationLab();
 })();

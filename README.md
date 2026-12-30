@@ -1,5 +1,13 @@
 # CLUTCH CTF Lab
 
+## CLUTCH Studio — development preview
+
+**Evidence-based investigation lab.** Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
+
+Open index.html (browser), or Launch-Windows.cmd (WebView2). Select the investigation workspace, complete one case, inspect feedback and export JSON.
+
+See [Studio operator guide](docs/STUDIO.md) for workflow, limitations and verification. This is an experimental local workspace, not a production security product.
+
 ## Windows desktop edition
 
 The existing local web project has a separate CLUTCH red, white and black desktop theme. The Windows application uses WebView2 and the original JavaScript. Install Python 3.10+ and the Microsoft Edge WebView2 Runtime, then `py -3 -m pip install pywebview==6.2.1` and double-click `Launch-Windows.cmd`. The desktop window uses a private session, so saved browser progress does not carry over between sessions. The existing browser version remains unchanged.
