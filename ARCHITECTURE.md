@@ -18,6 +18,6 @@ See [technical guide](docs/technical-guide.md) and [security policy](SECURITY.md
 
 ## Studio workspace (development preview)
 
-Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
+Six synthetic interactive incident/security/forensics/scope/access/recovery investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
 
 The JavaScript lab evaluator is separate from the existing quiz model. Browser and desktop build share the generated bundle.

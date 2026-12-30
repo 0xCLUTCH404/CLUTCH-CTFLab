@@ -2,6 +2,7 @@
 
 ## Unreleased — Studio development preview
 
+- Added two synthetic access and recovery review cases, retaining the original four.
 - Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
 - Added regression checks and an operator guide.
 
