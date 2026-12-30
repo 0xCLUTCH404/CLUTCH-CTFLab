@@ -2,7 +2,7 @@
 
 ## CLUTCH Studio — development preview
 
-**Evidence-based investigation lab.** Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
+**Evidence-based investigation lab.** Six synthetic interactive incident/security/forensics/scope/access/recovery investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
 
 Open index.html (browser), or Launch-Windows.cmd (WebView2). Select the investigation workspace, complete one case, inspect feedback and export JSON.
 
