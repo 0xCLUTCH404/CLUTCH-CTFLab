@@ -1,5 +1,8 @@
 # CLUTCH CTF Lab
 
+**Windows x64 (desktop or laptop):** go to [Releases](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases), choose the newest Windows desktop preview, verify its published `SHA256SUMS.txt`, and launch `CLUTCH-CTFLab.exe`. No Python source checkout or separate installer is required. The executable is unsigned and experimental. Microsoft Edge WebView2 Runtime is required; the browser edition remains available.
+
+
 ## CLUTCH Studio — development preview
 
 **Evidence-based investigation lab.** Six synthetic interactive incident/security/forensics/scope/access/recovery investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
