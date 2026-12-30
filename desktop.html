@@ -16,9 +16,11 @@
       <span class="topbar-note">PARCOURS CYBERSÉCURITÉ <span class="topbar-line"></span> 01—60</span>
     </header>
     <main>
+<nav class="workspace-nav" aria-label="Mode d'entraînement"><button id="show-quiz" type="button" aria-pressed="true">Parcours · 60 défis</button><button id="show-investigations" type="button" aria-pressed="false">Laboratoire d'investigation</button></nav>
+<section id="quiz-workspace">
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow">APPRENDRE · OBSERVER · RAISONNER</p>
-        <h1 id="page-title">Soixante défis.<br><em>Un seul parcours.</em></h1>
+        <h1 id="page-title" tabindex="-1">Soixante défis.<br><em>Un seul parcours.</em></h1>
         <p class="intro-copy">Des bases du web aux choix de sécurité avancés. Chaque réponse donne une explication ; tu peux avancer à ton rythme.</p>
         <div class="tier-legend" id="tier-legend" aria-label="Paliers de difficulté"></div>
       </section>
@@ -45,6 +47,14 @@
           <button class="primary summary-restart" id="restart" type="button">Recommencer <span aria-hidden="true">↻</span></button>
         </div>
       </section>
+</section>
+<section id="investigation-workspace" class="investigations" hidden aria-labelledby="case-title">
+ <div class="case-dashboard"><aside class="case-sidebar"><h2>Cas pratiques</h2><div id="case-list"></div><div class="case-stats"><div><small>Cas évalués</small><strong id="case-completed">0 / 4</strong></div><div><small>Score initial moyen</small><strong id="case-score">—</strong></div></div><button id="case-export" type="button" disabled>Exporter les résultats JSON</button></aside>
+ <article class="case-main"><div class="case-heading"><h2 id="case-title" tabindex="-1"></h2><span id="case-difficulty"></span></div><p id="case-goal"></p><p class="case-warning">Données entièrement fictives · aucune action réseau</p>
+ <div class="case-toolbar"><label for="case-filter">Rechercher dans les preuves</label><input id="case-filter" type="search" placeholder="Ex. authentification"><span id="case-count"></span></div>
+ <div class="case-scroll"><table class="case-table"><thead><tr id="case-columns"></tr></thead><tbody id="case-records"></tbody></table></div>
+ <div class="case-decisions"><span id="case-selection" aria-live="polite"></span><label for="case-action">Action de suivi recommandée</label><select id="case-action"></select><div class="case-buttons"><button type="button" id="case-submit">Évaluer l'investigation</button><button type="button" id="case-reset">Réinitialiser la sélection</button></div></div><div id="case-feedback" role="status" aria-live="polite" hidden></div></article></div>
+</section>
       <footer><span>CLUTCH0x</span><span>UN LAB LOCAL, SANS COMPTE NI SUIVI</span></footer>
     </main>
   </div>
