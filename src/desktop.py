@@ -9,7 +9,7 @@ ASSETS = ["desktop.html","desktop-theme.css","bundle.js"]
 
 def main():
     import webview
-    source = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    source = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
     # Serve only the explicit application assets, never the project directory.
     with tempfile.TemporaryDirectory(prefix="clutch-desktop-") as directory:
         target = Path(directory)

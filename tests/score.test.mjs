@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ScoreTracker } from "../score.js";
+import { ScoreTracker } from "../src/score.js";
 
 test("the final score counts only first-try correct answers", () => {
   const score = new ScoreTracker(3);

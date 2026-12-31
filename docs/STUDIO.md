@@ -4,7 +4,7 @@
 
 Four synthetic interactive incident/security/forensics/scope investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
 
-Open index.html (browser), or Launch-Windows.cmd (WebView2). Select the investigation workspace, complete one case, inspect feedback and export JSON.
+Open index.html (browser), or scripts/Launch-Windows.cmd (WebView2). Select the investigation workspace, complete one case, inspect feedback and export JSON.
 
 The lab awards up to 70 points for evidence selection and 30 for the follow-up decision. Incorrect selections reduce the evidence score. Exports contain synthetic case results.
 

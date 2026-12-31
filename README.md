@@ -8,15 +8,15 @@
 
 **Evidence-based investigation lab.** Six synthetic interactive incident/security/forensics/scope/access/recovery investigations supplement the original 60 quizzes. Search evidence, select records, choose follow-up, see transparent scoring and export results.
 
-Open index.html (browser), or Launch-Windows.cmd (WebView2). Select the investigation workspace, complete one case, inspect feedback and export JSON.
+Open index.html (browser), or scripts/Launch-Windows.cmd (WebView2). Select the investigation workspace, complete one case, inspect feedback and export JSON.
 
 See [Studio operator guide](docs/STUDIO.md) for workflow, limitations and verification. This is an experimental local workspace, not a production security product.
 
 ## Windows desktop edition
 
-The existing local web project has a separate CLUTCH red, white and black desktop theme. The Windows application uses WebView2 and the original JavaScript. Install Python 3.10+ and the Microsoft Edge WebView2 Runtime, then `py -3 -m pip install pywebview==6.2.1` and double-click `Launch-Windows.cmd`. The desktop window uses a private session, so saved browser progress does not carry over between sessions. The existing browser version remains unchanged.
+The existing local web project has a separate CLUTCH red, white and black desktop theme. The Windows application uses WebView2 and the original JavaScript. Install Python 3.10+ and the Microsoft Edge WebView2 Runtime, then `py -3 -m pip install pywebview==6.2.1` and double-click `scripts/Launch-Windows.cmd`. The desktop window uses a private session, so saved browser progress does not carry over between sessions. The existing browser version remains unchanged.
 
-Run `Build-Windows.cmd` to package the desktop edition or check [Windows Actions artifacts](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/actions/workflows/desktop-windows.yml) after a successful build. The executable requires the WebView2 Runtime.
+Run `scripts/Build-Windows.cmd` to package the desktop edition or check [Windows Actions artifacts](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/actions/workflows/desktop-windows.yml) after a successful build. The executable requires the WebView2 Runtime.
 
 [![Jouer en ligne](https://img.shields.io/badge/Jouer%20en%20ligne-Patch-70B9AE?style=for-the-badge)](https://patch.gg/play/0xclutch404/clutch-ctflab)
 
@@ -65,7 +65,7 @@ Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certifi
 
 ## Documentation and contributing
 
-- [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - [CI runs](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/actions)
 

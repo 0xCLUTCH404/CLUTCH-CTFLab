@@ -27,4 +27,4 @@ CI checks JavaScript syntax and existing test/build invariants, then builds and 
 
 Browser-local teaching quiz, not an exploitation platform or certification. Answers and scores can be inspected/changed client-side. Session storage only tracks the session number; no account or backend. Container base tag is mutable until pinned by a maintainer.
 
-See [architecture](../ARCHITECTURE.md), [security](../SECURITY.md) and [contribution workflow](../CONTRIBUTING.md).
+See [architecture](ARCHITECTURE.md), [security](../SECURITY.md) and [contribution workflow](../CONTRIBUTING.md).
