@@ -1,7 +1,8 @@
 # CLUTCH CTF Lab
 
-**Windows x64 (desktop or laptop):** go to [Releases](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases), choose the newest Windows desktop preview, verify its published `SHA256SUMS.txt`, and launch `CLUTCH-CTFLab.exe`. No Python source checkout or separate installer is required. The executable is unsigned and experimental. Microsoft Edge WebView2 Runtime is required; the browser edition remains available.
+## Current release — 30 December 2026 · Studio preview
 
+**Windows x64 (desktop and laptop):** [Download CLUTCH-CTFLab.exe](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/download/desktop-preview-2026-12-30/CLUTCH-CTFLab.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/download/desktop-preview-2026-12-30/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/tag/desktop-preview-2026-12-30). Verify the checksum before running. The portable executable is unsigned; source files are for developers. Microsoft Edge WebView2 Runtime is required; the browser edition remains available.
 
 ## CLUTCH Studio — development preview
 
@@ -69,8 +70,3 @@ Le lab est un QCM pédagogique, pas une plateforme d'exploitation ni une certifi
 - [CI runs](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/actions)
 
 
-## Windows Desktop Preview
-
-![CLUTCH-CTFLab Windows interface](docs/screenshots/CLUTCH-CTFLab.webp)
-
-*Preview with CLUTCH logo added to the original screenshot; updated runtime capture pending.*
