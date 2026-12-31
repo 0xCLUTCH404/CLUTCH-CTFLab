@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tiers } from "../questions.js";
-import { buildSession, TOTAL } from "../session.js";
+import { tiers } from "../src/questions.js";
+import { buildSession, TOTAL } from "../src/session.js";
 
 test("the 60 levels follow the requested five difficulty tiers", () => {
   assert.deepEqual(tiers.map((tier) => tier.count), [5, 5, 10, 20, 20]);

@@ -12,9 +12,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python -m py_compile desktop.py
+      - run: python -m py_compile src/desktop.py
       - run: python -m pip install pywebview==6.2.1 pyinstaller==6.14.2
-      - run: python -m PyInstaller --clean --noconfirm --onefile --icon clutch.ico --windowed --name CLUTCH-CTFLab --add-data "desktop.html;." --add-data "desktop-theme.css;." --add-data "bundle.js;." desktop.py
+      - run: python -m PyInstaller --clean --noconfirm --onefile --icon assets/clutch.ico --windowed --name CLUTCH-CTFLab --add-data "desktop.html;." --add-data "desktop-theme.css;." --add-data "bundle.js;." src/desktop.py
       - name: Verify the packaged desktop window opens and closes
         shell: pwsh
         run: ./scripts/Test-DesktopStartup.ps1 -Executable 'dist/CLUTCH-CTFLab.exe' -ExpectedTitle 'CLUTCH-CTFLab'
