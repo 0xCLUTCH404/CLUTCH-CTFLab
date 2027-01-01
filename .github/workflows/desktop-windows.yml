@@ -35,7 +35,7 @@ jobs:
       - name: Verify the packaged desktop window opens and closes
         shell: pwsh
         run: ./scripts/Test-DesktopStartup.ps1 -Executable 'dist/CLUTCH-CTFLab.exe' -ExpectedTitle 'CLUTCH-CTFLab'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: CLUTCH-CTFLab-Windows
           path: dist/CLUTCH-CTFLab.exe
