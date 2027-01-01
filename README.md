@@ -1,8 +1,8 @@
 # CLUTCH CTF Lab
 
-## Current release — 30 December 2026 · Studio preview
+## Current release — 1 January 2027 · Studio preview
 
-**Windows x64 (desktop and laptop):** [Download CLUTCH-CTFLab.exe](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/download/desktop-preview-2026-12-30/CLUTCH-CTFLab.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/download/desktop-preview-2026-12-30/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/tag/desktop-preview-2026-12-30). Verify the checksum before running. The portable executable is unsigned; source files are for developers. Microsoft Edge WebView2 Runtime is required; the browser edition remains available.
+**Windows x64 (desktop and laptop):** [Download CLUTCH-CTFLab.exe](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/download/desktop-preview-2027-01-01/CLUTCH-CTFLab.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/download/desktop-preview-2027-01-01/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/CLUTCH-CTFLab/releases/tag/desktop-preview-2027-01-01). Verify the checksum before running. The portable executable is unsigned; source files are for developers. Microsoft Edge WebView2 Runtime is required; the browser edition remains available.
 
 ## CLUTCH Studio — development preview
 
